@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:40:24 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/25 16:46:45 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/11/26 20:38:56 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,11 +107,11 @@ char	*read_and_stash(int fd, char *stash)
 
 char	*get_next_line(int fd)
 {
-	static char	*stash[1024];
+	static char	*stash[FD_MAX];
 	char		*arr;
 	char		*rest;
 
-	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
 	stash[fd] = read_and_stash(fd, stash[fd]);
 	if (!stash[fd])

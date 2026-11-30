@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 20:43:54 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/25 16:36:02 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/11/27 21:00:24 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,11 @@
 # define GET_NEXT_LINE_H
 
 # include <fcntl.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 20 // combine de char read ba stocker dans buffer
+#  define BUFFER_SIZE 20
 # endif
 
 char	*get_next_line(int fd);

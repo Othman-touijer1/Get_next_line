@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 14:14:02 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/24 15:31:21 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:06:37 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,19 +129,3 @@ char	*get_next_line(int fd)
 	stash = new_stash;
 	return (str);
 }
-// int	main(void)
-// {
-// 	char *str;
-// 	int fd = open("text.txt", O_RDONLY);
-// 	if (fd < 0)
-// 		return (1);
-// 	str = get_next_line(fd);
-// 	while (str)
-// 	{
-// 		printf("%s", str);
-// 		free(str);
-// 		str = get_next_line(fd);
-// 	}
-// 	close(fd);
-// 	return (0);
-// }
