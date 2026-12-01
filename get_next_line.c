@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 14:14:02 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/30 17:06:37 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:58:04 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ char	*read_and_stash(int fd, char *stash)
 	char	*temp;
 	ssize_t	num;
 
-	arr = malloc(BUFFER_SIZE + 1);
+	arr = malloc((size_t)BUFFER_SIZE + 1);
 	if (!arr)
 	{
 		free(stash);

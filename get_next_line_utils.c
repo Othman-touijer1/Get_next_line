@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 20:42:56 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/27 21:34:30 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:45:26 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ char	*ft_strchr(const char *s, int c)
 
 char	*ft_strdup(const char *s)
 {
-	int		len;
+	size_t	len;
 	char	*str;
 
 	if (!s)
@@ -82,9 +82,9 @@ char	*ft_strjoin(const char *s1, const char *s2)
 
 	if (!s1 && !s2)
 		return (NULL);
-	else if (!s1)
+	if (!s1)
 		return (ft_strdup(s2));
-	else if (!s2)
+	if (!s2)
 		return (ft_strdup(s1));
 	len1 = ft_strlen(s1);
 	len2 = ft_strlen(s2);

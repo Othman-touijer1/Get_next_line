@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:40:24 by ottouije          #+#    #+#             */
-/*   Updated: 2026/11/26 20:38:56 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:10:03 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,15 @@ char	*clean_stash(const char *stash)
 	int		j;
 	char	*dest;
 
+	if (!stash)
+		return (NULL);
 	i = 0;
 	j = 0;
-	if (!stash || !stash[i + 1])
-		return (NULL);
 	while (stash[i] && stash[i] != '\n')
 		i++;
-	if (stash[i] == '\n')
-		i++;
+	if (!stash[i] || !stash[i + 1])
+		return (NULL);
+	i++;
 	dest = malloc((ft_strlen(stash + i) + 1) * sizeof(char));
 	if (!dest)
 		return (NULL);
@@ -65,7 +66,7 @@ char	*extract_line(char *stash)
 	return (str);
 }
 
-static char	*end_read(char *arr, char *stash, int num)
+static char	*end_read(char *arr, char *stash, ssize_t num)
 {
 	free(arr);
 	if (num < 0)
@@ -82,7 +83,7 @@ char	*read_and_stash(int fd, char *stash)
 	char	*arr;
 	char	*temp;
 
-	arr = malloc((BUFFER_SIZE + 1) * sizeof(char));
+	arr = malloc((size_t)BUFFER_SIZE + 1);
 	if (!arr)
 	{
 		free(stash);
